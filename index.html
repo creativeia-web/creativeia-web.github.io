@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Balonmano: entrena tu posición</title>
-<meta name="claude:search" content="App de entrenamiento de balonmano para el móvil, con un plan distinto por perfil (lateral o central tirador o fintador, extremo, pivote, portero) y ejercicios de gimnasio, físicos y específicos en pista con balón. Pones tu altura, peso y nivel, eliges tu posición en una pista dibujada y te da ejercicios de gimnasio, velocidad, potencia y arrancada, un modo de entreno guiado con cronómetro de descanso, calentamiento y estiramientos, registro de pesos y marcas con gráficas, y racha semanal. Estilo deportivo con pista azul y naranja y barra de navegación inferior.">
+<meta name="claude:search" content="App de entrenamiento de balonmano para el móvil, con un plan distinto por perfil (lateral o central tirador o fintador, extremo, pivote, portero) y ejercicios de gimnasio, físicos y específicos en pista con balón. Pones tu altura, peso, nivel y el físico que quieres (delgado y definido, grande y definido o muy grande y fuerte), tienes una rutina de gimnasio semanal por grupos musculares, un menú semanal de alimentación, eliges tu posición en una pista dibujada y te da ejercicios de gimnasio, velocidad, potencia y arrancada, un modo de entreno guiado con cronómetro de descanso, calentamiento y estiramientos, registro de pesos y marcas con gráficas, y racha semanal. Estilo deportivo con degradados azul eléctrico y naranja, títulos en cursiva y barra de navegación flotante.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1f4fd8">
+<meta name="theme-color" content="#1530c8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -38,7 +38,7 @@ button:focus-visible,summary:focus-visible,.tok:focus-visible,input:focus-visibl
 
 <style>
 nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-nav.bot button{flex:1;border:0;background:none;color:var(--mute);display:grid;justify-items:center;gap:2px;font-size:12px;font-weight:700;min-height:56px;border-radius:12px}
+nav.bot button{flex:1;border:0;background:none;color:var(--mute);display:grid;justify-items:center;gap:2px;font-size:11px;padding:0 2px;font-weight:700;min-height:56px;border-radius:12px}
 nav.bot button.on{color:var(--blue);background:var(--soft)}
 nav.bot svg{width:24px;height:24px}
 .ph{background:var(--court);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 18px}
@@ -47,7 +47,9 @@ nav.bot svg{width:24px;height:24px}
 </style>
 <nav class="bot" id="nav">
   <button data-v="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18M3.5 9h17M3.5 15h17"/></svg>Inicio</button>
-  <button data-v="entrenar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Entrenar</button>
+  <button data-v="entrenar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Entrenar</button>
+  <button data-v="gym"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"/></svg>Gimnasio</button>
+  <button data-v="comida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1-3 4-3 8h3"/></svg>Comida</button>
   <button data-v="calentar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 2 1 3 2 3-4z"/></svg>Calentar</button>
   <button data-v="progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 15l4-5 3 3 5-7"/></svg>Progreso</button>
 </nav>
@@ -67,6 +69,11 @@ nav.bot svg{width:24px;height:24px}
 .sl{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-top:6px}
 .sl b{font-family:"Barlow Condensed",sans-serif;font-size:30px;color:var(--acc)}
 input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
+.bodies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.bodies button{border:0;background:rgba(255,255,255,.08);border-radius:14px;padding:8px 4px 6px;color:#fff;font-size:12px;font-weight:700;line-height:1.2;display:grid;justify-items:center;gap:4px}
+.bodies button.on{background:rgba(255,210,63,.22);outline:2px solid var(--acc)}
+.bodies svg{width:100%;max-width:70px;height:auto}
+.bdesc{margin:2px 0 0;color:#dbe4ff;font-size:14px;text-align:center}
 .court{display:block;width:100%;max-width:560px;margin:0 auto;height:auto;touch-action:manipulation}
 .tok{cursor:pointer}
 .tok circle{fill:#fff;stroke:#0f1730;stroke-width:2;transition:fill .2s,r .2s}
@@ -96,11 +103,15 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
       <input type="range" id="w" min="35" max="140" value="75" step="1" aria-label="Peso en kilos">
       <div class="lab">Tu nivel en el gimnasio</div>
       <div class="seg" id="lvl" style="margin:0"><button data-l="p">Principiante</button><button data-l="m" class="on">Medio</button><button data-l="a">Avanzado</button></div>
+      <div class="lab" style="margin-top:16px">El físico que quieres conseguir</div>
+      <div class="bodies" id="bodies"></div>
+      <input type="range" id="bd" min="0" max="2" step="1" value="1" aria-label="Tipo de físico">
+      <p class="bdesc" id="bdesc"></p>
     </div>
     <div class="step st2">2 · Tu posición</div>
     <svg class="court" viewBox="0 0 400 300" role="group" aria-label="Pista de balonmano: elige tu posición">
-      <rect width="400" height="300" rx="14" fill="#2a5be6"/>
-      <path d="M38 0 Q38 128 200 128 Q362 128 362 0 Z" fill="#ff8a3d"/>
+      <defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d6bff"/><stop offset="1" stop-color="#1a37c9"/></linearGradient><radialGradient id="ar" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ff8a2f"/><stop offset="1" stop-color="#ff4559"/></radialGradient></defs><rect width="400" height="300" rx="18" fill="url(#fl)"/><rect x="6" y="6" width="388" height="288" rx="14" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/><path d="M110 300 A90 90 0 0 1 290 300" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+      <path d="M38 0 Q38 128 200 128 Q362 128 362 0 Z" fill="url(#ar)"/>
       <path d="M38 0 Q38 128 200 128 Q362 128 362 0" fill="none" stroke="#fff" stroke-width="3"/>
       <path d="M0 52 Q14 192 200 192 Q386 192 400 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="10 8"/>
       <line x1="185" y1="152" x2="215" y2="152" stroke="#fff" stroke-width="2.5"/>
@@ -199,12 +210,77 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
   <header class="ph"><div class="wrap"><h1>Entrenar</h1><p id="eSub"></p></div></header>
   <div class="wrap" style="padding-top:16px">
     <div class="card"><div class="wtop"><h3>Esta semana</h3><span class="streak" id="wk"></span></div><div class="week" id="week"></div></div>
-    <div class="lvlnote" id="lvlnote"></div>
-    <div id="tip"></div>
-    <h3 class="sub" style="margin-top:6px">Elige tu entreno</h3>
+    <h3 class="sub" style="margin-top:16px">Elige tu sesión de físico y pista</h3>
     <div class="days" id="days"></div>
-    <div class="tabs" role="tablist"><button data-t="gym" class="on">Gimnasio</button><button data-t="sp">Físico</button><button data-t="tec">En pista</button></div>
+    <div class="tabs" role="tablist"><button data-t="sp" class="on">Físico</button><button data-t="tec">En pista</button></div>
     <div class="list" id="list"></div>
+  </div>
+</section>
+
+<!-- ============ GIMNASIO ============ -->
+<style>
+.goal{background:#0f1730;color:#fff;border:0}
+.goal h3{font-size:28px;color:var(--acc)}
+.goal p{margin:6px 0 10px;color:#c5d2ff}
+.goal ul{margin:0;padding-inline-start:18px}.goal li{margin-bottom:6px}
+.goal .warn{margin-top:10px;background:rgba(255,138,61,.18);border-radius:12px;padding:10px 12px;font-size:14px}
+.wk7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:16px 0 12px}
+.wk7 button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 2px;display:grid;gap:3px;justify-items:center;font-size:11px;font-weight:600;color:var(--mute);min-height:64px;line-height:1.15;text-align:center}
+.wk7 button b{font-size:15px;color:var(--ink)}
+.wk7 button.g{background:var(--soft);color:var(--blue)}
+.wk7 button.m{background:light-dark(#ffeadc,#40220f);color:light-dark(#b8480c,#ffab73)}
+.wk7 button.on{outline:3px solid var(--or);outline-offset:1px}
+.dayh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.dayh h3{font-size:28px}
+.rest{text-align:center;padding:26px 16px}
+.rest h3{font-size:26px;margin-bottom:6px}
+.rest p{color:var(--mute);margin:0}
+.fin{background:light-dark(#fff6e0,#3a2c0a);color:light-dark(#4a3300,#ffe7a8);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:12px}
+.safe{font-size:13px;color:var(--mute);margin:14px 0 0}
+</style>
+<section class="pg" id="p-gym">
+  <header class="ph"><div class="wrap"><h1>Rutina de gimnasio</h1><p id="gSub"></p></div></header>
+  <div class="wrap" style="padding-top:16px">
+    <div class="card goal" id="goal"></div>
+    <div class="wk7" id="gwk"></div>
+    <div id="gday"></div>
+    <p class="safe">Calienta siempre antes. Nunca busques el peso máximo sin buena técnica ni sin alguien que te ayude (sobre todo en sentadilla y press de banca). Si eres menor de edad, que tu entrenador revise la rutina.</p>
+  </div>
+</section>
+
+<!-- ============ ALIMENTACIÓN ============ -->
+<style>
+.dgoal{background:var(--or);color:#1a0e05;border:0}
+.dgoal h3{font-size:28px}.dgoal p{margin:6px 0 10px}
+.dgoal ul{margin:0;padding-inline-start:18px}.dgoal li{margin-bottom:5px}
+.mchips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.mchips button{min-width:40px;min-height:40px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:700}
+.mchips button.on{background:#1f4fd8;color:#fff;border-color:#1f4fd8}
+.meals{display:grid;gap:10px}
+.meal{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:start}
+.meal .tm{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:20px;color:var(--blue);line-height:1.1}
+.meal .tm span{display:block;font-family:Barlow,sans-serif;font-size:12px;font-weight:700;color:var(--mute)}
+.meal b{display:block;font-size:16px}
+.meal p{margin:2px 0 0}
+.meal .x{font-size:13px;color:var(--mute);margin-top:4px}
+.meal.k{border-left:5px solid var(--or)}
+.dt{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--soft);color:var(--blue)}
+.dt.m{background:light-dark(#ffeadc,#40220f);color:light-dark(#b8480c,#ffab73)}
+details.full{margin-top:16px}
+details.full summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--blue)}
+.full table{width:100%;border-collapse:collapse;font-size:14px}
+.full th,.full td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}
+@media(max-width:600px){.full thead{display:none}.full tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.full td{border:0;padding:3px 0;padding-inline-start:7.5em}.full td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:700;color:var(--mute)}}
+</style>
+<section class="pg" id="p-comida">
+  <header class="ph"><div class="wrap"><h1>Alimentación</h1><p id="cSub"></p></div></header>
+  <div class="wrap" style="padding-top:16px">
+    <div class="card dgoal" id="dgoal"></div>
+    <div class="card" style="margin-top:12px"><b>¿Qué día juegas el partido?</b><div class="mchips" id="mday"></div></div>
+    <div class="wk7" id="cwk"></div>
+    <div id="cday"></div>
+    <details class="full"><summary>Ver la semana completa en una tabla</summary><div id="cfull"></div></details>
+    <p class="safe">Menú orientativo para deportistas. Las cantidades dependen de tu edad, tu tamaño y cuánto entrenas: si eres menor de edad, tienes alergias o alguna condición médica, consúltalo con tu familia y con un nutricionista.</p>
   </div>
 </section>
 
@@ -267,6 +343,109 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
   </div>
 </section>
 
+<style>
+/* ===== Estilo visual v2 ===== */
+:root{--bg:light-dark(#eef1f8,#070b16);--card:light-dark(#ffffff,#10182b);--ink:light-dark(#0b1020,#f3f6ff);--mute:light-dark(#5b6680,#93a0c4);--blue:light-dark(#2448f0,#7b97ff);--or:#ff6a2b;--acc:#ff6a2b;--line:light-dark(#e1e6f2,#1d2844);--soft:light-dark(#e9eeff,#18223f);--hot:linear-gradient(135deg,#ff8a2f 0%,#ff4559 100%);--elec:linear-gradient(135deg,#3d66ff 0%,#1530c8 100%);--sh:0 14px 34px -16px light-dark(rgba(20,40,120,.35),rgba(0,0,0,.8))}
+body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-style:italic;letter-spacing:-.01em}
+.pg.on{animation:pgin .35s ease both}
+@keyframes pgin{from{opacity:0;transform:translateY(10px)}}
+.hero,.ph,.run{background:radial-gradient(90% 70% at 105% -5%,rgba(255,106,43,.55),transparent 60%),repeating-linear-gradient(118deg,rgba(255,255,255,.045) 0 2px,transparent 2px 26px),linear-gradient(165deg,#3d66ff 0%,#1530c8 50%,#0a1556 100%);position:relative;overflow:hidden;isolation:isolate}
+.ph::after,.hero::after{content:"";position:absolute;z-index:-1;right:-80px;top:-90px;width:260px;height:260px;border:3px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 40px rgba(255,255,255,.03)}
+.ph{padding-bottom:26px;border-radius:0 0 28px 28px}
+.ph h1{font-size:clamp(40px,10vw,58px);font-weight:800}
+.ph p{color:#d6e0ff;font-weight:500}
+.hero{border-radius:0 0 32px 32px;padding-bottom:26px}
+.hero h1{font-size:clamp(42px,11vw,64px)}
+.card{border-radius:22px;box-shadow:var(--sh)}
+.btn,:root .btn{background:var(--elec);border-radius:16px;box-shadow:0 10px 22px -10px rgba(61,102,255,.9);transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.97)}.btn:hover{filter:brightness(1.08)}
+.btn.or{background:var(--hot);color:#fff;box-shadow:0 10px 22px -10px rgba(255,69,89,.9)}
+.btn.ghost{background:var(--soft);color:var(--blue);box-shadow:none}
+nav.bot{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:26px;background:light-dark(rgba(255,255,255,.85),rgba(16,24,43,.85));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 18px 40px -12px rgba(0,0,0,.5)}
+nav.bot button{border-radius:20px;min-height:54px;transition:background .2s,color .2s}
+nav.bot button.on{background:var(--elec);color:#fff;box-shadow:0 8px 18px -8px rgba(61,102,255,.9)}
+.inst{bottom:calc(96px + env(safe-area-inset-bottom));border-radius:20px;background:#0b1020}
+.inst .btn{background:var(--hot);color:#fff}
+.me{background:rgba(5,10,30,.32);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);border-radius:26px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.step{font-style:italic;font-size:24px}
+.sl b{color:#fff;font-style:italic;font-size:36px;text-shadow:0 2px 14px rgba(255,106,43,.6)}
+input[type=range]{accent-color:#ff6a2b}
+.seg button{background:rgba(255,255,255,.1);border-radius:14px;transition:background .2s}
+.seg button.on{background:#fff;color:#1530c8;box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}
+.court{filter:drop-shadow(0 18px 30px rgba(0,0,0,.35));border-radius:18px}
+.tok circle{stroke:#0b1020}
+.tok.on circle{fill:#ff6a2b;stroke:#fff;stroke-width:3;filter:drop-shadow(0 0 10px rgba(255,106,43,.95))}
+.tok.on text{fill:#fff}
+.chips button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12)}
+.chips button.on{background:var(--hot);color:#fff;border-color:transparent;box-shadow:0 8px 18px -8px rgba(255,69,89,.9)}
+.bodies button{background:rgba(255,255,255,.07);border-radius:18px;transition:background .2s,transform .2s}
+.bodies button.on{background:rgba(255,106,43,.22);outline:2px solid #ff6a2b;transform:translateY(-2px)}
+.bdesc{color:#fff;font-weight:600}
+.prof h2{font-size:clamp(38px,9vw,52px)}
+.prof h2 span{background:var(--hot);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:4px}
+.cta{background:var(--hot);color:#fff;border-radius:24px;box-shadow:0 18px 34px -16px rgba(255,69,89,.8);position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:-30px;bottom:-50px;width:150px;height:150px;border:3px solid rgba(255,255,255,.22);border-radius:50%}
+.cta h3{font-size:28px}.cta p{color:#fff3ec}
+.cta .btn{background:#fff;color:#ff4559;box-shadow:none;position:relative;z-index:1}
+.game .top{background:var(--elec);color:#fff;padding:18px}
+.game .top p{color:#dfe6ff}
+.tags span{background:rgba(255,255,255,.18);color:#fff}
+.swap{background:rgba(255,255,255,.95);color:#1530c8}
+.bars{padding:18px}
+.track{height:14px;background:var(--soft)}
+.fill{background:var(--hot);box-shadow:0 0 12px rgba(255,106,43,.5)}
+.bar b{color:var(--ink);font-family:"Barlow Condensed",sans-serif;font-size:18px;font-style:italic}
+.keys span{background:var(--card);box-shadow:var(--sh);border-color:transparent}
+.ex{border-radius:20px;box-shadow:var(--sh);border-color:transparent;transition:transform .15s}
+.ex[open]{outline:2px solid var(--blue)}
+.ic,.ex .ic{background:var(--elec);color:#fff;border-radius:14px;box-shadow:0 8px 16px -8px rgba(61,102,255,.9)}
+.ex.sp .ic{background:var(--hot);color:#fff;box-shadow:0 8px 16px -8px rgba(255,69,89,.9)}
+.ex.tec .ic{background:light-dark(#0b1020,#f3f6ff);color:light-dark(#fff,#0b1020)}
+.ex h3{font-style:italic}
+.why{background:var(--soft);border-radius:14px}.why b{color:#ff5a3c}
+.mus span{background:var(--soft);border-color:transparent}
+.tabs{border-radius:18px;box-shadow:var(--sh);border-color:transparent}
+.tabs button{border-radius:14px}
+.tabs button.on{background:var(--elec);box-shadow:0 8px 18px -10px rgba(61,102,255,.9)}
+.wd i{background:var(--soft)}
+.wd.ok i{background:var(--hot);box-shadow:0 6px 14px -6px rgba(255,69,89,.9)}
+.wd.today i{outline-color:#3d66ff}
+.streak{color:#ff5a3c}
+.day{border-top:0;position:relative;overflow:hidden;padding-top:22px}
+.day::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--elec)}
+.day.b::before{background:var(--hot)}.day.c::before{background:linear-gradient(90deg,#3d66ff,#ff6a2b)}
+.wk7 button{font-size:10.5px;padding:8px 1px;align-content:start;border-radius:16px;border-color:transparent;box-shadow:var(--sh);transition:transform .15s}
+.wk7 button.g{background:var(--elec);color:#dfe6ff}.wk7 button.g b{color:#fff}
+.wk7 button.m{background:var(--hot);color:#fff}.wk7 button.m b{color:#fff}
+.wk7 button.on{outline:3px solid var(--ink);outline-offset:2px;transform:translateY(-2px)}
+.goal{background:radial-gradient(80% 90% at 100% 0%,rgba(255,106,43,.35),transparent 60%),linear-gradient(160deg,#141d3d,#070b16);border:0}
+.goal h3{color:#fff;font-size:32px}
+.goal h3::after{content:"";display:block;width:56px;height:5px;border-radius:9px;background:var(--hot);margin-top:8px}
+.goal .warn{background:rgba(255,106,43,.2);border:1px solid rgba(255,106,43,.4)}
+.dayh h3{font-size:30px}
+.dgoal{background:radial-gradient(80% 90% at 100% 0%,rgba(255,255,255,.25),transparent 60%),var(--hot);color:#fff}
+.dgoal h3{font-size:32px}
+.mchips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.mchips button{min-width:0;border-radius:12px;border-color:transparent;background:var(--soft)}
+.mchips button.on{background:var(--elec);color:#fff}
+.meal{padding:14px 16px}
+.meal .tm{font-style:italic;font-size:24px;color:var(--blue)}
+.meal.k{border-left:0;background:linear-gradient(90deg,rgba(255,106,43,.16),transparent 60%),var(--card)}
+.dt{background:var(--elec);color:#fff}.dt.m{background:var(--hot);color:#fff}
+.wi .s{background:var(--elec);color:#fff;border-radius:16px;font-style:italic}
+.risk .card{border-left:0;position:relative;overflow:hidden;padding-left:22px}
+.risk .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--hot)}
+.stat b{background:var(--elec);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;font-size:44px}
+.stat.or b{background:var(--hot);-webkit-background-clip:text;background-clip:text}
+.big b{font-style:italic}
+.run{background:radial-gradient(90% 60% at 100% 0%,rgba(255,106,43,.45),transparent 60%),linear-gradient(165deg,#1d3ad8,#070b16 70%)}
+.rbar i{background:var(--hot)}
+.rm .k{color:#ff9a5a}
+.rm .reps{font-style:italic;font-size:76px;text-shadow:0 4px 24px rgba(255,106,43,.6)}
+#rg{stroke:#ff6a2b;filter:drop-shadow(0 0 8px rgba(255,106,43,.8))}
+.rh button{border-radius:14px}
+.fin,.tipbox{border:1px solid rgba(255,106,43,.35)}
+</style>
 <!-- ============ MODO GUIADO ============ -->
 <style>
 .run{position:fixed;inset:0;z-index:50;background:#0b1640;color:#fff;display:none;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
@@ -296,381 +475,14 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
   <div class="rm" id="rM"></div>
 </div>
 
-<script>
-{
-const IC={
- gym:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>',
- sp:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
- tec:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18M3.5 9h17M3.5 15h17"/></svg>',
- chev:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>'
-};
-/* st: series, r: repeticiones, rest: descanso (s), t: serie por tiempo (s), hy: sirve para ganar músculo */
-const EX={
- sent:{n:'Sentadilla con barra',st:4,r:'5-6',rest:120,hy:1,m:['Cuádriceps','Glúteos','Core'],s:['Barra apoyada en la parte alta de la espalda, pies al ancho de hombros.','Baja controlando hasta que el muslo quede paralelo al suelo.','Sube fuerte, empujando el suelo con todo el pie.'],w:'La base de la fuerza de piernas: más fuerza aquí = saltos más altos y arrancadas más rápidas.'},
- goblet:{n:'Sentadilla goblet profunda',st:3,r:'10',rest:90,hy:1,m:['Cuádriceps','Glúteos','Aductores'],s:['Sujeta una mancuerna o kettlebell pegada al pecho.','Baja lo más profundo que puedas con la espalda recta.','Codos por dentro de las rodillas, abre la cadera abajo.'],w:'Fuerza en posiciones muy bajas y movilidad de cadera.'},
- cossack:{n:'Sentadilla lateral (cosaca)',st:3,r:'6 por lado',rest:60,m:['Aductores','Glúteos','Cuádriceps'],s:['Piernas muy abiertas, puntas un poco hacia fuera.','Baja hacia un lado manteniendo la otra pierna estirada.','Vuelve al centro y cambia de lado.'],w:'Fuerza y flexibilidad lateral para llegar a los balones abiertos.'},
- bulg:{n:'Zancada búlgara',st:3,r:'8 por pierna',rest:90,hy:1,m:['Cuádriceps','Glúteos','Equilibrio'],s:['Pie de atrás apoyado en un banco.','Baja recto hasta casi tocar el suelo con la rodilla.','Empuja con la pierna de delante para subir.'],w:'En balonmano casi todo (saltar, frenar, fintar) se hace sobre un pie.'},
- rdl:{n:'Peso muerto rumano',st:3,r:'8',rest:90,hy:1,m:['Isquiotibiales','Glúteos','Lumbar'],s:['Barra o mancuernas delante de los muslos, rodillas un poco flexionadas.','Lleva la cadera hacia atrás bajando la barra pegada a las piernas.','Cuando notes estirar los isquios, sube apretando glúteos.'],w:'Isquios fuertes = sprints más rápidos y menos roturas musculares.'},
- pm:{n:'Peso muerto',st:4,r:'4-5',rest:150,m:['Glúteos','Isquiotibiales','Espalda','Core'],s:['Barra sobre la mitad del pie, espalda recta.','Empuja el suelo con las piernas y extiende la cadera.','Baja controlando, sin redondear la espalda.'],w:'Fuerza total del cuerpo para ganar los choques en el 6 metros.'},
- hip:{n:'Hip thrust',st:3,r:'10',rest:90,hy:1,m:['Glúteos','Isquiotibiales'],s:['Espalda apoyada en un banco, barra sobre la cadera.','Sube la cadera hasta que el cuerpo quede recto.','Aprieta glúteos 1 segundo arriba y baja lento.'],w:'Glúteos potentes para la arrancada y el salto.'},
- step:{n:'Subida al cajón con mancuernas',st:3,r:'8 por pierna',rest:60,hy:1,m:['Cuádriceps','Glúteos'],s:['Un pie entero sobre un cajón a la altura de la rodilla.','Sube empujando solo con esa pierna.','Baja lento y repite.'],w:'Imita el despegue a una pierna del salto en suspensión.'},
- nordic:{n:'Curl nórdico',st:3,r:'4-6',rest:90,m:['Isquiotibiales'],s:['De rodillas, alguien te sujeta los tobillos.','Déjate caer hacia delante lo más lento posible.','Frena con las manos al final y vuelve a subir.'],w:'El mejor ejercicio para prevenir roturas de isquios en jugadores rápidos.'},
- gem:{n:'Gemelos a una pierna',st:3,r:'15 por pierna',rest:45,m:['Gemelos','Tobillo'],s:['Puntera en el borde de un escalón.','Sube lo más alto posible y aguanta 1 segundo.','Baja hasta estirar del todo.'],w:'Tobillos fuertes y reactivos: más impulso y menos esguinces.'},
- cope:{n:'Plancha Copenhague',st:3,r:'20 s por lado',t:40,rest:30,m:['Aductores','Core lateral'],s:['Plancha lateral con la pierna de arriba apoyada en un banco.','Levanta la cadera y mantén el cuerpo recto.','A los 20 segundos cambia de lado. Empieza apoyando la rodilla si es muy difícil.'],w:'Protege la ingle, una de las lesiones más típicas en balonmano.'},
- banca:{n:'Press de banca',st:4,r:'6',rest:120,hy:1,m:['Pecho','Tríceps','Hombro'],s:['Tumbado, escápulas juntas y pies firmes en el suelo.','Baja la barra controlando hasta el pecho.','Empuja fuerte hacia arriba.'],w:'Fuerza de empuje para lanzar fuerte y para el contacto.'},
- militar:{n:'Press militar con mancuernas',st:3,r:'8',rest:90,hy:1,m:['Hombros','Tríceps'],s:['De pie, mancuernas a la altura de los hombros.','Empuja hacia arriba sin arquear la espalda.','Baja controlando.'],w:'Hombros fuertes y estables para lanzar por encima de la cabeza.'},
- landmine:{n:'Press landmine a un brazo',st:3,r:'8 por brazo',rest:60,hy:1,m:['Hombro','Pecho','Core'],s:['Coge el extremo de una barra apoyada en una esquina.','Empuja hacia arriba y adelante girando un poco el tronco.','Controla la bajada.'],w:'Es el gesto de fuerza más parecido al lanzamiento.'},
- domin:{n:'Dominadas',st:4,r:'máximo menos 1-2',rest:120,m:['Dorsal','Bíceps','Agarre'],s:['Agarre un poco más ancho que los hombros.','Sube hasta pasar la barbilla de la barra.','Baja del todo. Si no te salen, usa una goma de ayuda.'],w:'La espalda frena el brazo después de lanzar: hombro más sano y tiro más potente.'},
- remo:{n:'Remo con mancuerna',st:3,r:'10 por brazo',rest:60,hy:1,m:['Espalda','Bíceps'],s:['Rodilla y mano apoyadas en un banco, espalda recta.','Tira de la mancuerna hacia la cadera.','Baja estirando del todo.'],w:'Equilibra todo el trabajo de empuje y lanzamiento.'},
- rot:{n:'Rotadores externos con goma',st:3,r:'15 por brazo',rest:45,m:['Manguito rotador'],s:['Codo pegado al cuerpo a 90°, goma en la mano.','Gira el antebrazo hacia fuera lentamente.','Vuelve despacio. Aquí manda la técnica, no el peso.'],w:'Imprescindible para cualquier lanzador: el seguro de vida de tu hombro.'},
- face:{n:'Face pull',st:3,r:'15',rest:45,m:['Hombro posterior','Trapecio medio'],s:['Polea con cuerda a la altura de la cara.','Tira hacia la frente separando las manos.','Aprieta las escápulas y vuelve controlando.'],w:'Hombros sanos y bien colocados para lanzar toda la temporada.'},
- chop:{n:'Rotación en polea (leñador)',st:3,r:'10 por lado',rest:60,m:['Oblicuos','Core','Cadera'],s:['Polea alta o media, de lado a ella.','Gira el tronco llevando el agarre en diagonal hacia abajo.','La fuerza sale de cadera y abdomen, no de los brazos.'],w:'El lanzamiento nace del giro del tronco.'},
- pallof:{n:'Press Pallof',st:3,r:'10 por lado',rest:45,m:['Core','Oblicuos'],s:['De lado a una polea o goma, agarre en el pecho.','Estira los brazos al frente sin dejar que te gire.','Aguanta 2 segundos y vuelve.'],w:'Core estable en el contacto y al lanzar en el aire.'},
- plat:{n:'Plancha lateral',st:3,r:'30 s por lado',t:60,rest:30,m:['Core lateral','Glúteo medio'],s:['Apoyado en antebrazo y lateral del pie.','Cadera alta y cuerpo recto.','A los 30 segundos cambia de lado.'],w:'Estabilidad para aguantar los choques en el 6 metros.'},
- jsq:{n:'Sentadilla con salto (con poco peso)',st:4,r:'5',rest:90,m:['Potencia de piernas','Salto'],s:['Barra ligera o mancuernas (20-30% de tu sentadilla).','Baja a media sentadilla y salta lo más alto posible.','Cae suave y reinicia cada repetición.'],w:'Convierte la fuerza en velocidad: es el puente entre el gimnasio y el salto en pista.'},
- hclean:{n:'Cargada colgante (hang clean)',st:4,r:'3',rest:120,m:['Potencia total','Cadera','Trapecio'],s:['Barra a la altura de los muslos, espalda recta.','Extiende cadera, rodillas y tobillos de golpe y encoge hombros.','Recibe la barra sobre los hombros con los codos adelante. Aprende la técnica con poco peso o con un entrenador.'],w:'El ejercicio rey de la potencia: más salto y más fuerza en el lanzamiento.'},
- pullover:{n:'Pullover con mancuerna',st:3,r:'10',rest:60,hy:1,m:['Dorsal','Pecho','Serrato'],s:['Tumbado en un banco, mancuerna sobre el pecho con los brazos casi estirados.','Bájala por detrás de la cabeza notando el estiramiento.','Súbela tirando con la espalda, como si armaras el brazo para lanzar.'],w:'Trabaja la fase de armado y aceleración del brazo en el tiro.'},
- cablethrow:{n:'Gesto de lanzamiento en polea',st:3,r:'8 por brazo',rest:60,m:['Hombro','Pecho','Core'],s:['De espaldas a una polea alta, agarre a un brazo en posición de armado.','Haz el gesto de lanzar de forma explosiva, con giro de cadera.','Vuelve lento. Peso moderado: lo importante es la velocidad.'],w:'Fuerza específica justo en el recorrido de tu lanzamiento.'},
- srdl:{n:'Peso muerto a una pierna',st:3,r:'8 por pierna',rest:60,hy:1,m:['Isquiotibiales','Glúteo','Equilibrio'],s:['Mancuerna en la mano contraria a la pierna de apoyo.','Inclínate llevando la pierna libre atrás, espalda recta.','Sube apretando el glúteo de la pierna de apoyo.'],w:'Isquios y glúteo fuertes en una pierna: zancada potente y menos roturas.'},
- hipflex:{n:'Elevaciones de rodilla con goma',st:3,r:'12 por pierna',rest:45,m:['Flexor de cadera'],s:['Goma en el pie, anclada atrás y abajo.','Sube la rodilla rápido hasta la cadera, como en un sprint.','Baja controlando.'],w:'Rodilla rápida hacia delante = zancada más rápida en el contraataque.'},
- frontsq:{n:'Sentadilla frontal',st:4,r:'6',rest:120,hy:1,m:['Cuádriceps','Core','Espalda alta'],s:['Barra sobre la parte delantera de los hombros, codos altos.','Baja recto manteniendo el tronco vertical.','Sube fuerte sin dejar caer los codos.'],w:'Piernas y tronco fuertes para aguantar empujando en posición baja.'},
- incl:{n:'Press inclinado con mancuernas',st:4,r:'8',rest:90,hy:1,m:['Pecho alto','Hombro','Tríceps'],s:['Banco a 30-45°.','Baja las mancuernas a los lados del pecho.','Empuja juntándolas arriba.'],w:'Masa y fuerza de empuje para separar al defensor.'},
- dips:{n:'Fondos en paralelas',st:3,r:'8-10',rest:90,hy:1,m:['Tríceps','Pecho','Hombro'],s:['Brazos estirados en las paralelas, cuerpo un poco inclinado.','Baja hasta que los codos formen 90°.','Sube empujando fuerte. Añade peso cuando hagas 12 fácil.'],w:'Empuje potente para los bloqueos y para quitarte al defensor de encima.'},
- farmer:{n:'Paseo del granjero',st:4,r:'30 m',rest:90,m:['Agarre','Core','Trapecio'],s:['Una mancuerna pesada en cada mano.','Camina erguido con pasos cortos y firmes.','No dejes que el peso te incline.'],w:'Fuerza para agarrar, aguantar y no perder la posición en la lucha.'}
-};
-const SP={
- sp10:{n:'Arrancadas de 10 m',st:6,r:'10 m',rest:60,m:['Arrancada','Aceleración'],s:['Sal desde parado en posición de juego.','Primeros pasos cortos y potentes, cuerpo inclinado.','Recupera del todo: cada sprint al 100%.'],w:'Los primeros 3 pasos deciden si ganas o pierdes la acción.'},
- sp5:{n:'Salidas cortas de 5 m',st:8,r:'5 m',rest:45,m:['Arrancada','Reacción'],s:['Sal de lado, de espaldas o sentado.','Un compañero da la señal con una palmada.','Explota en el primer paso.'],w:'Arrancada pura y reacción en espacios cortos.'},
- sp30:{n:'Sprints de contraataque',st:5,r:'30 m',rest:120,m:['Velocidad máxima'],s:['Sal como si robaras el balón en defensa.','Acelera hasta la máxima velocidad.','Si tienes compañero, recibe un pase al final y lanza.'],w:'La velocidad punta que te deja solo ante el portero.'},
- box:{n:'Saltos al cajón',st:4,r:'5',rest:60,m:['Potencia','Salto vertical'],s:['Brazos atrás, flexión rápida y salta con todo.','Cae suave sobre el cajón.','Baja andando, no saltando.'],w:'Más altura para tirar por encima del bloqueo.'},
- box1:{n:'Saltos al cajón a una pierna',st:3,r:'4 por pierna',rest:45,m:['Potencia','Salto a un pie'],s:['Cajón bajo para empezar.','Impúlsate con una pierna y braceo fuerte.','Cae estable sobre la misma pierna.'],w:'En balonmano se salta casi siempre de un pie.'},
- bound:{n:'Multisaltos (zancadas saltadas)',st:4,r:'6 saltos',rest:90,m:['Potencia horizontal'],s:['Salta de una pierna a la otra lo más lejos posible.','Rodilla alta y braceo coordinado.','Contacto con el suelo corto y elástico.'],w:'Convierte la fuerza del gimnasio en zancada potente.'},
- three:{n:'3 pasos + salto en suspensión',st:4,r:'5 por lado',rest:60,m:['Salto','Técnica de lanzamiento'],s:['Haz los tres pasos de lanzamiento a máxima intensidad.','Despega alto con el último apoyo.','Simula el lanzamiento arriba, con o sin balón.'],w:'Une la potencia con el gesto real del partido.'},
- mbover:{n:'Balón medicinal por encima de la cabeza',st:4,r:'6 · balón de 2-3 kg',rest:60,m:['Potencia de lanzamiento','Core'],s:['De pie, balón detrás de la cabeza.','Lánzalo con todo el cuerpo contra una pared.','Paso adelante como en un lanzamiento real.'],w:'Entrena la cadena completa del tiro.'},
- mbrot:{n:'Lanzamiento rotacional con balón medicinal',st:3,r:'8 por lado',rest:45,m:['Rotación','Oblicuos','Cadera'],s:['De lado a una pared, balón a la altura de la cadera.','Gira la cadera y lanza fuerte contra la pared.','Recoge y repite rápido.'],w:'Tiros más rápidos sin cargar más el hombro.'},
- slam:{n:'Balón medicinal al suelo (slam)',st:4,r:'6',rest:60,m:['Potencia total','Core'],s:['Sube el balón por encima de la cabeza.','Estámpalo contra el suelo con todo el cuerpo.','Recoge y repite.'],w:'Explosividad de todo el cuerpo para luchar y desmarcarse.'},
- shuffle:{n:'Desplazamientos laterales defensivos',st:6,r:'10 s',t:10,rest:40,m:['Agilidad','Defensa'],s:['Posición baja, piernas abiertas, brazos arriba.','Desplázate lateralmente sin cruzar los pies.','Cambia de sentido a la señal.'],w:'Defender bien es llegar antes.'},
- tt:{n:'Cambios de dirección (test en T)',st:5,r:'1 recorrido',rest:60,m:['Agilidad','Frenada'],s:['Coloca 4 conos en forma de T.','Sprint adelante, lateral a un lado, al otro y vuelta atrás.','Frena bajo y sal rápido en cada cono.'],w:'Fintar y cambiar de dirección más rápido que tu par.'},
- finta:{n:'Fintas reactivas 1 contra 1',st:6,r:'6 s',rest:45,m:['Agilidad','Reacción'],s:['Un compañero hace de defensor delante de ti.','Finta a un lado y sal fuerte por el otro.','Intensidad máxima y descanso completo.'],w:'Lleva la agilidad a la situación real de juego.'},
- hurd:{n:'Saltos laterales sobre vallas',st:4,r:'8',rest:60,m:['Pies rápidos','Potencia lateral'],s:['Vallas bajas o conos en fila.','Salta de lado por encima, cayendo suave.','Contacto corto con el suelo.'],w:'Potencia lateral y tobillos reactivos.'},
- tennis:{n:'Reacción con pelotas de tenis',st:5,r:'30 s',t:30,rest:45,m:['Reflejos','Reacción'],s:['Un compañero lanza o bota pelotas a distintas alturas.','Atrápalas lo más rápido posible.','Ve acortando la distancia.'],w:'Mejora tu tiempo de reacción ante lanzamientos cercanos.'},
- split:{n:'Saltos de apertura (split jumps)',st:4,r:'8',rest:45,m:['Explosividad','Aductores'],s:['De pie en posición de portero.','Salta abriendo las piernas en el aire lo más rápido posible.','Cierra y cae estable.'],w:'Velocidad para cubrir los balones bajos.'},
- dive:{n:'Desplazamiento + estirada',st:4,r:'6 por lado',rest:45,m:['Desplazamiento lateral','Explosividad'],s:['Desde posición base, dos pasos laterales rápidos.','Explota hacia la esquina con brazo y pierna.','Vuelve rápido al centro.'],w:'Llegar a las esquinas con potencia y volver colocado.'},
- sled:{n:'Empuje de trineo o compañero',st:6,r:'10 m',rest:90,m:['Fuerza de empuje','Arrancada'],s:['Cuerpo inclinado, brazos estirados.','Pasos cortos y potentes empujando el suelo.','Si no hay trineo, empuja a un compañero que resiste.'],w:'Ganar la posición al defensor y aguantar los bloqueos.'},
- pivspin:{n:'Recepción, giro y lanzamiento',st:4,r:'6',rest:60,m:['Giro','Potencia'],s:['De espaldas a portería, un compañero te pasa.','Recibe, gira rápido sobre un pie y lanza.','Si tienes balón medicinal ligero, úsalo al principio.'],w:'El gesto típico del pivote: girar y tirar en un segundo.'},
- flying:{n:'Sprints lanzados',st:5,r:'20 m lanzados',rest:120,m:['Velocidad máxima'],s:['Toma 20 m de carrera progresiva.','Corre los siguientes 20 m al 100%.','Descanso completo: si no estás fresco, no mejoras la velocidad.'],w:'Entrena tu velocidad punta, la que decide los contraataques.'},
- resisted:{n:'Arrancadas con resistencia',st:6,r:'15 m',rest:90,m:['Arrancada','Fuerza de empuje'],s:['Un compañero te frena con una goma en la cintura (o arrastra un trineo ligero).','Sal con pasos potentes e inclinado.','Haz después 1 arrancada libre para notar la diferencia.'],w:'Primeros pasos más potentes para salir antes que tu defensor.'},
- depth:{n:'Saltos de caída (drop jumps)',st:4,r:'5',rest:90,m:['Salto reactivo','Tobillos'],s:['Déjate caer desde un cajón bajo (30-40 cm).','Nada más tocar el suelo, salta lo más alto que puedas.','El contacto con el suelo tiene que ser rapidísimo. Solo si ya tienes base de fuerza.'],w:'Salto explosivo y elástico, como el que haces tras la carrera.'},
- approach:{n:'Saltos con carrera para tocar alto',st:4,r:'4 por pierna',rest:60,m:['Salto a un pie','Coordinación'],s:['3 pasos de carrera como en el lanzamiento.','Despega con un pie e intenta tocar lo más alto (canasta, red, pared).','Cae estable sobre los dos pies.'],w:'El salto exacto del lanzamiento en suspensión, buscando altura máxima.'},
- ladder:{n:'Escalera de coordinación',st:4,r:'3 patrones',rest:45,m:['Pies rápidos','Coordinación'],s:['Dentro-dentro-fuera-fuera, lateral y en zigzag.','Mira al frente, no a tus pies.','Al salir de la escalera, arranca 5 m.'],w:'Pies rapidísimos para las fintas y los cambios de apoyo.'},
- mirror:{n:'Juego del espejo',st:6,r:'8 s',rest:45,m:['Reacción','Agilidad'],s:['Frente a un compañero, a 2 metros.','Él se mueve en cualquier dirección y tú lo copias al instante.','Cambiad de papel en cada serie.'],w:'Leer al defensor y reaccionar antes que él.'},
- medpush:{n:'Lanzamiento de pecho con balón medicinal',st:4,r:'6 · balón de 4-5 kg',rest:60,m:['Empuje explosivo','Pecho'],s:['Posición baja de lucha, balón en el pecho.','Empuja explosivo con piernas y brazos contra la pared.','Recoge y repite.'],w:'Fuerza explosiva para separar al defensor en el 6 metros.'},
- wrestle:{n:'Lucha por la posición 1 contra 1',st:6,r:'8 s',rest:60,m:['Fuerza','Contacto','Equilibrio'],s:['Con un compañero de peso parecido, en un círculo pequeño.','Intentad sacaros del sitio empujando con el cuerpo, sin agarrar la ropa.','Posición baja y piernas anchas.'],w:'Así se gana el sitio en el 6 metros: fuerza y equilibrio en contacto.'},
- interv:{n:'Intervalos 30/30',st:8,r:'30 s rápido',t:30,rest:30,m:['Resistencia'],s:['30 segundos de carrera rápida.','30 segundos andando suave (el descanso).','Mantén el mismo ritmo en todas las repeticiones.'],w:'Aguantar el ritmo del partido hasta el final.'},
- land:{n:'Caídas controladas de salto',st:3,r:'6',rest:45,m:['Rodillas','Tobillos'],s:['Salta desde un cajón bajo.','Cae con las rodillas alineadas con los pies, que no se vayan hacia dentro.','Absorbe y quédate quieto 2 segundos.'],w:'Aprende a aterrizar bien para saltar sin lesionarte.'},
- pen:{n:'Cambio de ritmo y penetración',st:6,r:'1 por lado',rest:45,m:['Arrancada','Finta','1 contra 1'],s:['Avanza despacio botando hacia un defensor o cono.','Frena, finta y arranca de golpe por el hueco.','Termina con un tiro cerca del 6 metros.'],w:'El arma de los jugadores más pequeños: superar al defensor en vez de tirar por encima.'}
-};
-const POS=[
- {id:'portero',ab:'POR',n:'Portero',x:200,y:30},
- {id:'extremo',ab:'EXT',n:'Extremo',x:28,y:95,alt:[{x:372,y:95}]},
- {id:'lateral',ab:'LAT',n:'Lateral',x:85,y:222,alt:[{x:315,y:222}]},
- {id:'central',ab:'CEN',n:'Central',x:200,y:262},
- {id:'pivote',ab:'PIV',n:'Pivote',x:200,y:152}
-];
-/* Perfiles: cada uno con su gimnasio (gym), físico (sp) y específicos en pista (tec) */
-const PROF={
- portero:{st:'Portero',role:'Necesitas reflejos, explosividad lateral, flexibilidad de cadera y piernas fuertes para estirarte y volver a colocarte una y otra vez.',
-  bars:[['Reacción',95],['Flexibilidad',90],['Agilidad',85],['Potencia',75],['Fuerza',60],['Velocidad',40]],keys:['Reflejos','Apertura de piernas','Salto lateral','Movilidad de cadera'],
-  gym:['goblet','cossack','hip','bulg','cope','pallof','militar','rot'],sp:['tennis','split','dive','shuffle','sp5','hurd'],tec:['gk_series','gk_wing','gk_6m','gk_7m','gk_out']},
- extremo:{st:'Extremo',role:'Tu juego es velocidad y salto: ganar el contraataque, llegar el primero y saltar alto y lejos hacia dentro para abrir el ángulo de tiro.',
-  bars:[['Velocidad',100],['Salto',95],['Arrancada',95],['Agilidad',80],['Lanzamiento',65],['Fuerza',50]],keys:['Contraataque','Velocidad punta','Salto de un pie','Tiro en ángulo cerrado'],
-  gym:['jsq','bulg','srdl','nordic','hipflex','step','gem','rot'],sp:['flying','sp10','resisted','depth','approach','bound'],tec:['w_ctr','w_angle','w_jump','w_def']},
- lateral_alto:{st:'Lateral tirador',role:'Eres el cañonero del equipo: tu arma es el lanzamiento exterior desde 9 metros, con un gran salto para tirar por encima del bloqueo y un brazo muy potente.',
-  bars:[['Lanzamiento',100],['Salto',92],['Potencia',92],['Fuerza',85],['Velocidad',60],['Agilidad',60]],keys:['Tiro de 9 metros','Salto vertical','Tiro por encima del bloqueo','Hombro a prueba de bombas'],
-  gym:['sent','hclean','banca','landmine','pullover','cablethrow','domin','rot','face'],sp:['approach','box','three','mbover','mbrot','sp10'],tec:['l_9m','l_over','l_target','l_hip','l_block']},
- lateral_bajo:{st:'Lateral fintador',role:'Tu juego está en las piernas: fintas, velocidad, desmarques sin balón y penetración. Tienes algo de tiro exterior, pero lo usas poco y que sea potente cuando lo uses.',
-  bars:[['Agilidad',98],['Arrancada',95],['Velocidad',92],['Juego sin balón',90],['Lanzamiento',70],['Fuerza',70]],keys:['Fintas','Penetración','Moverse sin balón','Tiro potente y por sorpresa'],
-  gym:['bulg','jsq','rdl','hip','landmine','chop','remo','rot','cope'],sp:['pen','tt','ladder','sp5','mbrot','hurd'],tec:['f_1v1','f_cut','f_hip','f_piv','f_9m']},
- central_alto:{st:'Central tirador',role:'Organizas el ataque y además eres una amenaza desde 9 metros: buen salto, lanzamiento exterior potente y visión para dar pases por encima de la defensa.',
-  bars:[['Visión de juego',95],['Lanzamiento',92],['Salto',85],['Fuerza',80],['Agilidad',75],['Arrancada',75]],keys:['Tiro exterior frontal','Pase al pivote','Lectura del juego','Salto'],
-  gym:['sent','hclean','banca','pullover','cablethrow','pallof','remo','rot'],sp:['approach','three','mbover','mbrot','tt','sp5'],tec:['c_9m','c_vision','c_2v2','l_target']},
- central_bajo:{st:'Central fintador',role:'Diriges el ataque con rapidez: fintas, cambios de ritmo, pase rápido y mucho movimiento sin balón. Un poco de tiro exterior, rápido y potente, para que no te dejen solo la penetración.',
-  bars:[['Agilidad',100],['Arrancada',95],['Visión de juego',95],['Velocidad',90],['Lanzamiento',65],['Fuerza',65]],keys:['Fintas','Cambio de ritmo','Pase rápido','Moverse sin balón'],
-  gym:['bulg','jsq','rdl','pallof','landmine','remo','rot','cope'],sp:['mirror','finta','ladder','sp5','tt','mbrot'],tec:['f_1v1','c_rhythm','f_cut','c_pass','c_quick']},
- pivote:{st:'Pivote',role:'Tienes que ser muy grande y muy fuerte: tu trabajo es ganar la posición en el 6 metros, bloquear, aguantar los golpes, recibir en contacto y girar para tirar.',
-  bars:[['Fuerza',100],['Contacto',98],['Estabilidad',92],['Potencia',85],['Arrancada',65],['Velocidad',45]],keys:['Ganar la posición','Bloqueos','Masa muscular','Recibir en contacto'],
-  gym:['sent','pm','banca','incl','dips','remo','farmer','pallof','plat'],sp:['sled','wrestle','medpush','slam','resisted','sp5'],tec:['p_pos','p_block','p_catch','p_turn','p_fall']}
-};
-/* Específicos en pista, con balón */
-const TEC={
- gk_series:{n:'Series a las 4 esquinas',st:4,r:'10 lanzamientos',rest:60,m:['Desplazamiento','Técnica de parada'],s:['Un compañero lanza desde 7-9 m alternando esquinas.','Vuelve a la posición base después de cada parada.','Empieza avisando la esquina y luego sin avisar.'],w:'Automatiza los gestos de parada en las cuatro zonas.'},
- gk_wing:{n:'Paradas de extremo',st:3,r:'8 por lado',rest:60,m:['Colocación','Cerrar palo'],s:['El extremo tira desde el ángulo.','Pegado al primer palo, pierna y brazo cerrando.','Aguanta hasta el último momento antes de moverte.'],w:'Los extremos te ganan si te mueves antes de tiempo.'},
- gk_6m:{n:'Tiros desde 6 metros',st:3,r:'8',rest:60,m:['Reacción','Hacerse grande'],s:['Tiros de pivote y de penetración, muy cerca.','Sal un paso para reducir el ángulo y hazte grande.','No te tires: aguanta de pie el máximo.'],w:'En los tiros cercanos ganas por colocación y reacción, no por vuelo.'},
- gk_7m:{n:'Penaltis de 7 metros',st:2,r:'8',rest:60,m:['Lectura','Paciencia'],s:['Varios lanzadores distintos.','Observa el brazo y la cadera del tirador.','Prueba a adelantarte o quedarte atrás para despistar.'],w:'Un penalti parado vale como un gol.'},
- gk_out:{n:'Saque rápido de contraataque',st:3,r:'6 pases',rest:45,m:['Pase largo','Precisión'],s:['Tras parar, saca rápido a un extremo que corre.','Pase largo y tenso, delante del jugador.','Primero a 20 m, luego a media pista y más.'],w:'Un buen portero empieza el contraataque.'},
- w_ctr:{n:'Contraataque con pase largo',st:5,r:'2 por lado',rest:90,m:['Velocidad','Recepción en carrera'],s:['Sales desde tu zona defensiva a la señal.','El portero o un compañero te pasa largo.','Recibe sin frenar y finaliza en salto.'],w:'Recibir a máxima velocidad es lo que hace a un extremo peligroso.'},
- w_angle:{n:'Tiros desde ángulo cerrado',st:4,r:'5',rest:60,m:['Variedad de tiro'],s:['Desde el extremo con portero.','Alterna: rosca, vaselina, bajo al primer palo y al segundo.','Apunta cuántos metes de cada tipo.'],w:'Si solo tienes un tiro, el portero te lo para.'},
- w_jump:{n:'Salto hacia dentro abriendo ángulo',st:4,r:'5',rest:60,m:['Salto','Ángulo de tiro'],s:['Recibe en el extremo y entra con 2-3 pasos.','Salta lejos hacia el centro del área, no hacia la línea de fondo.','Lanza lo más tarde posible, en el aire.'],w:'Cuanto más lejos saltes hacia dentro, más portería ves.'},
- w_def:{n:'Defensa avanzada y anticipación',st:4,r:'45 s',rest:45,m:['Anticipación','Robo'],s:['Defiende al extremo o lateral rival en posición adelantada.','Lee el pase y sal a interceptar.','Si robas, sal al contraataque.'],w:'Robar balones te da contraataques fáciles.'},
- l_9m:{n:'Tiro en suspensión desde 9 m',st:4,r:'6',rest:60,m:['Lanzamiento','Salto'],s:['Recibe en carrera, 3 pasos y salto.','Busca subir alto antes de armar el brazo.','Tira a las esquinas, no al centro.'],w:'Tu tiro principal: hazlo con máxima potencia y repetición.'},
- l_over:{n:'Tiro por encima del bloqueo',st:4,r:'5',rest:60,m:['Altura de tiro'],s:['Un compañero con brazos arriba (o un escudo) en el 9 m.','Salta y lanza por encima de sus manos.','Varía: por encima de la cabeza y por el lado del brazo.'],w:'En partido siempre tendrás un bloqueo delante.'},
- l_target:{n:'Precisión a las esquinas',st:3,r:'10',rest:45,m:['Precisión'],s:['Pon dianas, conos o camisetas colgadas en las esquinas.','Tira desde 9 m, en apoyo y en salto.','Cuenta los aciertos y compáralos cada semana.'],w:'Un tiro potente que no va a la esquina es un balón fácil para el portero.'},
- l_hip:{n:'Tiro en apoyo potente',st:3,r:'6',rest:60,m:['Lanzamiento','Sorpresa'],s:['Recibe y tira sin saltar, con el pie contrario delante.','Armado rápido para que el portero no lo vea venir.','Alterna arriba y abajo.'],w:'El tiro rápido en apoyo sorprende al portero.'},
- l_block:{n:'Bloqueo defensivo',st:3,r:'8',rest:45,m:['Defensa','Salto'],s:['Un compañero tira desde 9 m.','Salta con los brazos juntos y arriba, mirando el balón.','Cae en tu sitio, preparado para el rebote.'],w:'Tu altura también se usa en defensa.'},
- f_1v1:{n:'Fintas 1 contra 1',st:5,r:'4 por lado',rest:60,m:['Finta','Penetración'],s:['Un defensor real delante de ti.','Practica: finta simple, doble finta y cambio de mano.','Termina siempre con tiro cerca del 6 m.'],w:'Tu arma principal: superar al defensor y crear superioridad.'},
- f_cut:{n:'Movimiento sin balón',st:4,r:'1 min',rest:60,m:['Desmarque','Timing'],s:['Juega 3 contra 3 en medio campo.','Tras pasar, nunca te quedes quieto: cruza, rompe a la espalda o cambia de puesto.','Busca recibir ya en movimiento y con ventaja.'],w:'Recibir con ventaja hace que tu tamaño no importe.'},
- f_hip:{n:'Tiro rápido tras finta',st:3,r:'6',rest:60,m:['Tiro rápido'],s:['Finta de penetración y, cuando el defensor se mete, tira en apoyo.','Armado corto y explosivo.','También por debajo del brazo del defensor.'],w:'Tiro corto y rápido: el portero no tiene tiempo de verlo.'},
- f_piv:{n:'Penetración y pase al pivote',st:4,r:'5',rest:45,m:['Pase','Visión'],s:['Penetra atrayendo a dos defensores.','Pasa al pivote o al extremo libre.','Si no salen a ti, tira.'],w:'Si atraes a dos defensores, un compañero queda solo.'},
- f_9m:{n:'Tiro exterior por sorpresa',st:2,r:'6',rest:60,m:['Tiro potente'],s:['Desde 9 m tras un cambio de ritmo.','Tira cuando el defensor espera la penetración.','Pocos tiros, pero cada uno a máxima potencia.'],w:'Un poco de tiro exterior obliga a la defensa a salir y te abre la penetración.'},
- c_9m:{n:'Tiro exterior frontal',st:4,r:'6',rest:60,m:['Lanzamiento','Salto'],s:['Desde el centro a 9-10 m, tras recibir en carrera.','Salto alto y tiro a las esquinas.','Alterna con fingir el tiro y pasar.'],w:'Si tiras bien desde el centro, toda la defensa tiene que salir a por ti.'},
- c_vision:{n:'Pases al pivote por encima',st:4,r:'6',rest:45,m:['Pase','Visión'],s:['Con un defensor delante y el pivote en el 6 m.','Pase bombeado o picado por encima o por el lado del defensor.','Mira al portero o a otro sitio para despistar.'],w:'Tu altura te deja ver y pasar por encima de la defensa.'},
- c_2v2:{n:'Situaciones 2 contra 2',st:5,r:'4 ataques',rest:60,m:['Lectura','Toma de decisiones'],s:['Tú y el pivote contra dos defensores.','Decide rápido: tiro, pase o bloqueo y continuación.','Cuenta cuántos ataques acabáis en gol.'],w:'Organizar es decidir rápido y bien.'},
- c_rhythm:{n:'Cambios de ritmo con bote',st:4,r:'5',rest:45,m:['Cambio de ritmo','Bote'],s:['Bota despacio hacia el defensor o un cono.','Acelera de golpe con un cambio de dirección.','Frena en seco y pasa o tira.'],w:'Lento-rápido-lento: así se desequilibra una defensa.'},
- c_pass:{n:'Pases rápidos en movimiento',st:4,r:'1 min',rest:45,m:['Pase','Velocidad de balón'],s:['En triángulo o rombo con compañeros, todos moviéndose.','Pase en el primer tiempo, sin botar.','Añade pases sin mirar y pases en salto.'],w:'Mover el balón más rápido que la defensa.'},
- c_quick:{n:'Tiro rápido desde 8-9 m',st:2,r:'6',rest:60,m:['Tiro potente'],s:['Tras una finta o un cruce, tira rápido en apoyo o con salto corto.','Pocos tiros, todos a máxima potencia.','Busca las esquinas bajas.'],w:'Con un poco de tiro exterior, no te pueden esperar solo en la penetración.'},
- p_pos:{n:'Ganar la posición',st:5,r:'10 s',rest:60,m:['Fuerza','Posición'],s:['Un defensor intenta sacarte del 6 m.','Base ancha, caderas bajas, usa el culo y la espalda para sellarlo.','Pide el balón con la mano libre cuando lo tengas ganado.'],w:'Si no ganas la posición, no recibes.'},
- p_block:{n:'Bloqueo y continuación',st:4,r:'5 por lado',rest:60,m:['Bloqueo','Timing'],s:['Bloquea al defensor del lateral o central.','Cuando tu compañero pase, gira y sal hacia portería.','Recibe y tira.'],w:'El bloqueo bien hecho genera gol para ti o para el compañero.'},
- p_catch:{n:'Recepciones en contacto',st:4,r:'8',rest:45,m:['Recepción','Manos'],s:['Un compañero te empuja o agarra suave mientras recibes.','Pases altos, bajos, picados y rápidos.','Protege el balón con el cuerpo.'],w:'Al pivote nunca le llega un balón cómodo.'},
- p_turn:{n:'Recepción, giro y tiro',st:4,r:'6',rest:60,m:['Giro','Finalización'],s:['De espaldas a portería, recibe.','Gira rápido sobre un pie hacia el lado libre.','Tira en caída o en salto corto.'],w:'Girar y tirar en un segundo, antes de que te cierren.'},
- p_fall:{n:'Finalización con defensor encima',st:3,r:'6',rest:60,m:['Equilibrio','Finalización'],s:['Recibe con un defensor que te agarra o empuja.','Tira cayendo hacia delante, sin perder el control.','Apunta a los lados del portero, no a su cuerpo.'],w:'En el 6 m casi siempre tiras con alguien encima.'}
-};
-const REF={portero:190,extremo:180,lateral:193,central:186,pivote:192};
-const HT={
- portero:{bajo:{y:['Reaccionar y salir rápido a reducir el ángulo','Saltos y desplazamientos explosivos para llegar a las esquinas'],n:['Quedarte clavado en la línea esperando el tiro']},alto:{y:['Aprovechar tu envergadura colocándote bien','Trabajar mucho la velocidad para los balones bajos'],n:['Confiarlo todo a tu tamaño sin moverte']}},
- extremo:{bajo:{y:['Velocidad en el contraataque','Tiros con efecto y vaselinas desde ángulos cerrados'],n:['Pelear balones aéreos contra defensores grandes']},alto:{y:['Saltar hacia dentro para abrir el ángulo de tiro','Defender adelantado para robar balones'],n:['Perder la chispa: no descuides la agilidad']}},
- lateral:{bajo:{y:['Fintas y 1 contra 1 con cambio de ritmo','Velocidad y movimiento sin balón para recibir con ventaja','Penetración y juego con el pivote','Un poco de tiro exterior, pero siempre potente y por sorpresa'],n:['Abusar del tiro exterior desde 9 metros contra bloqueos altos','Quedarte quieto esperando el balón']},alto:{y:['Lanzamiento exterior potente desde 9 metros','Un gran salto para tirar por encima del bloqueo','Bloquear lanzamientos en defensa'],n:['Jugar estático: recibe siempre en carrera','Tirar sin mirar al portero: busca las esquinas']}},
- central:{bajo:{y:['Fintas, agilidad y cambios de ritmo','Velocidad y movimiento sin balón','Pase rápido y lectura del juego','Algo de tiro exterior rápido y potente para que no te esperen solo en la penetración'],n:['Hacer mucho tiro exterior: te lo bloquearán con facilidad']},alto:{y:['Lanzamiento exterior potente como amenaza real','Buen salto para tirar por encima del bloqueo','Ver por encima de la defensa para dar pases al pivote'],n:['Perder velocidad de pies por confiar solo en el tiro']}},
- pivote:{bajo:{y:['Movilidad y desmarques rápidos','Ganar la posición por delante antes de que te cierren'],n:['Pelear de frente contra defensores mucho más grandes']},alto:{y:['Bloqueos y recibir balones altos','Ser referencia arriba para los pases bombeados'],n:['Moverte lento: los bloqueos tienen que ser rápidos']}}
-};
-/* Calentamiento y recuperación: [nombre, segundos, cómo] */
-const WARM=[['Trote suave',180,'Corre suave por la pista, aumentando un poco el ritmo al final.'],['Balanceos de pierna',45,'Adelante-atrás y de lado a lado, apoyado en la pared. Cambia de pierna a la mitad.'],['Zancadas con giro de tronco',45,'Zancada adelante y gira el tronco hacia la pierna de delante.'],['Desplazamientos laterales',30,'Bajo y sin cruzar los pies, de lado a lado.'],['Skipping y talones al glúteo',30,'15 segundos de cada, rápido y en el sitio.'],['Puente de glúteo con goma',40,'Goma en las rodillas, sube la cadera y abre ligeramente.'],['Sprints progresivos',45,'3 carreras cortas de 15 m, cada una más rápida que la anterior.']];
-const WARM_T=[['Rotadores con goma',45,'Codo pegado al cuerpo, gira hacia fuera. 15 por brazo, sin prisa.'],['Pases progresivos',60,'Empieza con pases suaves de cerca y ve alejándote y lanzando más fuerte.']];
-const WARM_P=[['Movilidad de ingle',45,'Sentadilla profunda, empuja las rodillas hacia fuera con los codos.'],['Estiradas suaves',45,'Desplazamiento y estirada a cada lado, al 50%.'],['Reacción con pelotas',45,'Un compañero te lanza pelotas suaves para despertar los reflejos.']];
-const COOL=[['Cuádriceps de pie',60,'Coge el pie por detrás y lleva el talón al glúteo. 30 s por pierna.'],['Isquiotibiales',60,'Pierna estirada en un banco, inclínate con la espalda recta. 30 s por pierna.'],['Aductores (mariposa)',45,'Sentado, plantas juntas, deja caer las rodillas.'],['Flexor de cadera',60,'Rodilla atrás en el suelo, empuja la cadera adelante. 30 s por lado.'],['Glúteo (figura 4)',60,'Tumbado, tobillo sobre la rodilla contraria, tira de la pierna. 30 s por lado.'],['Gemelos en pared',45,'Manos en la pared, pierna atrás estirada con el talón en el suelo.'],['Respiración final',30,'Tumbado, respira lento por la nariz para bajar pulsaciones.']];
-const COOL_T=[['Pectoral en pared',45,'Antebrazo apoyado en un marco, gira el cuerpo hacia el lado contrario.'],['Hombro posterior (sleeper)',60,'Tumbado de lado sobre el hombro, baja suave el antebrazo. 30 s por brazo.']];
-const PREV={
- portero:[['Ingle','Las aperturas y estiradas cargan los aductores.','Plancha Copenhague 2-3 veces por semana.'],['Rodillas','Muchos saltos y caídas en posiciones abiertas.','Sentadilla goblet profunda y cosaca.'],['Dedos y muñecas','Impactos del balón.','Calienta las manos y usa vendaje en los dedos si hace falta.']],
- extremo:[['Isquiotibiales','Las roturas son típicas en sprints de contraataque.','Curl nórdico 2 veces por semana todo el año.'],['Tobillo','Caídas de un pie tras el tiro.','Equilibrio a una pierna y gemelos.'],['Hombro','Muchos lanzamientos con poco ángulo.','Rotadores con goma antes de cada entreno.']],
- lateral:[['Hombro','El tiro desde 9 m carga muchísimo el manguito rotador.','Rotadores y face pull en cada sesión.'],['Rodilla','Caídas del salto con mucha carga.','Aprende a caer con rodillas alineadas.'],['Espalda baja','Rotación fuerte del tronco.','Core: Pallof y planchas.']],
- central:[['Tobillo','Muchos cambios de dirección y fintas.','Gemelos y equilibrio a una pierna.'],['Rodilla (ligamentos)','Frenadas y giros bruscos.','Zancada búlgara y frenadas controladas.'],['Ingle','Desplazamientos laterales rápidos.','Plancha Copenhague.']],
- pivote:[['Hombro','Contacto y caídas al suelo.','Rotadores, remo y face pull.'],['Espalda','Lucha constante y empujes.','Peso muerto con buena técnica y planchas.'],['Dedos y manos','Recepciones en contacto.','Fuerza de agarre con paseo del granjero.']]
-};
-const TESTS=[
- {id:'s10',n:'Sprint 10 m',u:'s',low:1,how:'Desde parado, que un compañero te cronometre con el móvil. Apunta el mejor de 3 intentos.'},
- {id:'s30',n:'Sprint 30 m',u:'s',low:1,how:'Igual que el de 10 m pero a 30 m. El mejor de 2 intentos.'},
- {id:'sv',n:'Salto vertical',u:'cm',how:'Marca en la pared tu alcance de pie y luego saltando. Apunta la diferencia.'},
- {id:'sh',n:'Salto horizontal',u:'cm',how:'Desde parado con los dos pies. Mide hasta el talón más atrasado.'},
- {id:'mb',n:'Lanzamiento balón medicinal 3 kg',u:'m',how:'Sentado o de pie, lánzalo por encima de la cabeza lo más lejos posible.'},
- {id:'tt',n:'Test en T (agilidad)',u:'s',low:1,how:'Conos en T de 10 m y 5 m a cada lado. El mejor de 3.'}
-];
-const LV={p:{n:'Principiante',d:-1,g:2,t:'<b>Nivel principiante:</b> usa un peso con el que te sobren 3-4 repeticiones. Primero la técnica, luego el peso.'},m:{n:'Medio',d:0,g:3,t:'<b>Nivel medio:</b> elige un peso con el que te sobren unas 2 repeticiones al acabar cada serie.'},a:{n:'Avanzado',d:1,g:3,t:'<b>Nivel avanzado:</b> deja solo 1-2 repeticiones en reserva y sube el peso en cuanto completes todas las series.'}};
-
-/* ---------- estado ---------- */
-const $=i=>document.getElementById(i);
-const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const TODAY=ymd(new Date());
-let S={H:180,W:75,C:'m',pos:'lateral',lvl:'m',days:[],done:{},logs:{},marks:{}};
-try{const o=JSON.parse(localStorage.getItem('bm2')||'null');if(o)S={...S,...o};else{const me=JSON.parse(localStorage.getItem('bm-me')||'null');if(me){S.H=me.H;S.W=me.W;S.C=me.C}const p=localStorage.getItem('bm-pos');if(p)S.pos=p}}catch(e){}
-const save=()=>{try{localStorage.setItem('bm2',JSON.stringify(S))}catch(e){}};
-let view='inicio',tab='gym',ctab='antes',A=null;
-const P=()=>POS.find(p=>p.id===S.pos)||POS[2];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-const TWO=id=>id==='lateral'||id==='central';
-function analyze(){
- const pos=P(),ref=REF[pos.id]-(S.C==='f'?13:0),imc=S.W/((S.H/100)**2);
- const hc=S.H<ref-7?'bajo':S.H>ref+4?'alto':'medio',bc=imc<20.5?'ligero':imc>26?'pesado':'medio';
- const auto=S.H<ref-4?'bajo':'alto',sty=TWO(pos.id)?((S.sty||{})[pos.id]||auto):null;
- const pk=sty?pos.id+'_'+sty:pos.id,pr=PROF[pk];
- const t=HT[pos.id][sty||hc]||{y:[],n:[]};
- let y=[...t.y],n=[...t.n],adj={},eg=[],es=[],tip='';
- if(!sty){if(hc==='bajo'){adj.Agilidad=12;adj.Arrancada=10;adj.Lanzamiento=-15}if(hc==='alto'){adj.Lanzamiento=8}}
- if(bc==='ligero'){adj.Fuerza=15;adj.Contacto=10;y.push('Ganar peso y músculo para aguantar los choques');n.push('Entrar en la lucha cuerpo a cuerpo sin haber ganado fuerza');if(!pr.gym.includes('farmer'))eg.push('farmer');
-  tip=(pos.id==='pivote'?'<b>Como pivote necesitas ser muy grande y fuerte: ahora mismo es tu prioridad número uno.</b> ':'')+'<b>Objetivo: ganar peso y músculo.</b> En los ejercicios marcados ya te he puesto 8-12 repeticiones. Sube el peso poco a poco, come suficiente con proteína en cada comida (huevos, carne, pescado, legumbres, lácteos) y duerme bien.'}
- if(bc==='pesado'){adj.Agilidad=12;adj.Velocidad=10;adj.Arrancada=8;y.push('Usar tu peso para ganar la posición');n.push('Jugar al ritmo de otros sin preparar tu resistencia');es.push('interv','land');
-  tip='<b>Objetivo: ser más rápido y aguantar más.</b> Mantén la fuerza pero da prioridad a la agilidad y la resistencia. Te he añadido intervalos y caídas de salto para proteger rodillas y tobillos.'}
- if(bc==='medio'&&hc==='medio')y.push('Un juego completo: tu físico encaja bien con la posición');
- return {hc,bc,sty,auto,pr,y,n,adj,eg,es,tip,
-  title:pr.st,
-  txt:`Con ${S.H} cm y ${S.W} kg eres ${{bajo:'más bajo de lo habitual',medio:'de altura típica',alto:'más alto de lo habitual'}[hc]} para ${pos.n.toLowerCase()} y ${{ligero:'ligero',medio:'de peso equilibrado',pesado:'fuerte y pesado'}[bc]}.`,
-  tags:[{bajo:'Bajo para la posición',medio:'Altura media',alto:'Alto para la posición'}[hc],{ligero:'Ligero',medio:'Peso equilibrado',pesado:'Fuerte / pesado'}[bc],'Nivel '+LV[S.lvl].n.toLowerCase()]};
-}
-const GL=()=>[...A.pr.gym,...A.eg],SL=()=>[...A.es,...A.pr.sp],TL=()=>A.pr.tec;
-const src=id=>EX[id]?EX:SP[id]?SP:TEC;
-function dose(id){const e=src(id)[id],st=Math.max(2,e.st+LV[S.lvl].d);let r=e.r;
- if(A.bc==='ligero'&&e.hy)r=r.includes('por')?'10-12 '+r.slice(r.indexOf('por')):'8-12';
- return {st,r,txt:`${st} × ${r} · descanso ${e.rest>=60?(e.rest/60).toString().replace('.',',')+' min':e.rest+' s'}`};}
-function planDays(){const g=GL(),s=SL(),t=TL(),h=Math.ceil(g.length/2);return[
- {n:'Día 1',t:'Gimnasio A + físico',c:'',it:[...s.slice(0,2),...g.slice(0,h)]},
- {n:'Día 2',t:'Gimnasio B + pista',c:'b',it:[...t.slice(0,2),...g.slice(h)]},
- {n:'Día 3',t:'Físico + específico en pista',c:'c',it:[...s.slice(2),...t.slice(2)]}];}
-function trained(d){if(!S.days.includes(d)){S.days.push(d);save()}}
-
-/* ---------- semana y racha ---------- */
-function monday(d){const x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
-function weekCount(m){let c=0;for(let i=0;i<7;i++){const x=new Date(m);x.setDate(m.getDate()+i);if(S.days.includes(ymd(x)))c++}return c}
-function streak(){const g=LV[S.lvl].g;let m=monday(new Date()),s=weekCount(m)>=g?1:0;for(let k=0;k<200;k++){m.setDate(m.getDate()-7);if(weekCount(m)>=g)s++;else break}return s}
-
-/* ---------- render ---------- */
-function rInicio(){
- const pos=P();
- $('toks').innerHTML=POS.flatMap(p=>[{x:p.x,y:p.y},...(p.alt||[])].map(c=>`<g class="tok${p===pos?' on':''}" data-p="${p.id}" tabindex="0" role="button" aria-label="${p.n}"><circle cx="${c.x}" cy="${c.y}" r="22"/><text x="${c.x}" y="${c.y}">${p.ab}</text></g>`)).join('');
- $('chips').innerHTML=POS.map(p=>`<button data-p="${p.id}" class="${p===pos?'on':''}">${p.n}</button>`).join('');
- $('h').value=S.H;$('w').value=S.W;$('hO').textContent=S.H;$('wO').textContent=S.W;
- document.querySelectorAll('#cat button').forEach(b=>b.classList.toggle('on',b.dataset.c===S.C));
- document.querySelectorAll('#lvl button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lvl));
- $('pName').innerHTML='Eres <span>'+A.pr.st.toLowerCase()+'</span>';
- $('pRole').textContent=A.pr.role;
- const wc=weekCount(monday(new Date())),g=LV[S.lvl].g;
- $('ctaT').textContent=S.days.includes(TODAY)?'¡Hoy ya has entrenado!':wc>=g?'Objetivo semanal cumplido':'Te quedan '+(g-wc)+' entrenos esta semana';
- $('ctaP').textContent='Racha: '+streak()+' semanas seguidas cumpliendo';
- $('game').innerHTML=`<div class="top"><h3>Tu juego: ${A.title.toLowerCase()}</h3><p>${A.txt}</p><div class="tags">${A.tags.map(t=>`<span>${t}</span>`).join('')}</div>${A.sty?`<button class="btn ghost swap" data-sty="${A.sty==='alto'?'bajo':'alto'}">Cambiar a ${pos.n.toLowerCase()} ${A.sty==='alto'?'fintador':'tirador'}</button>`:''}</div>
- <div class="cols"><div class="col yes"><h4>Basa tu juego en</h4><ul>${A.y.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="col no"><h4>No abuses de</h4><ul>${A.n.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
- <div class="note">Comparado con jugadores adultos de ${S.C==='f'?'categoría femenina':'categoría masculina'}. Si todavía estás creciendo, tómalo como orientación.</div>`;
- const bars=A.pr.bars.map(b=>[b[0],Math.max(20,Math.min(100,b[1]+(A.adj[b[0]]||0)))]).sort((a,b)=>b[1]-a[1]);
- $('bars').innerHTML=bars.map(b=>`<div class="bar"><span>${b[0]}</span><div class="track"><div class="fill" style="width:${b[1]}%"></div></div><b>${b[1]}</b></div>`).join('');
- $('keys').innerHTML=A.pr.keys.map(k=>`<span>${k}</span>`).join('');
-}
-function card(id){
- const kind=EX[id]?'gym':SP[id]?'sp':'tec',e=src(id)[id],D=dose(id),L=(S.logs[id]||[]).slice(-1)[0];
- const log=kind==='gym'&&!e.t?`<div class="logr"><label>Peso (kg)<input id="k-${id}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="${L&&L.kg?L.kg:''}"></label><label>Repeticiones<input id="r-${id}" type="number" inputmode="numeric" min="1" placeholder="${parseInt(D.r)||''}"></label><button class="btn" data-log="${id}">Apuntar</button></div><div class="last" id="l-${id}">${L?`Última vez: ${L.kg?L.kg+' kg × ':''}${L.reps} reps (${L.d.slice(8)}/${L.d.slice(5,7)})`:'Apunta tu serie para ver tu progreso.'}</div>`:'';
- return `<details class="ex ${kind}"><summary><div class="ic">${IC[kind]}</div><div><h3>${e.n}</h3><div class="dose">${D.txt}</div></div><span class="chev">${IC.chev}</span></summary>
- <div class="body"><div class="why"><b>Por qué:</b> ${e.w}</div><div class="mus">${e.m.map(m=>`<span>${m}</span>`).join('')}</div><ol>${e.s.map(s=>`<li>${s}</li>`).join('')}</ol>${log}</div></details>`;
-}
-function rEntrenar(){
- const pos=P(),m=monday(new Date()),g=LV[S.lvl].g;
- $('eSub').textContent=A.pr.st+' · nivel '+LV[S.lvl].n.toLowerCase();
- $('week').innerHTML=['L','M','X','J','V','S','D'].map((l,i)=>{const x=new Date(m);x.setDate(m.getDate()+i);const k=ymd(x);return `<div class="wd${S.days.includes(k)?' ok':''}${k===TODAY?' today':''}">${l}<i>${S.days.includes(k)?'✓':x.getDate()}</i></div>`}).join('');
- $('wk').textContent=`${weekCount(m)}/${g} entrenos · racha ${streak()} sem.`;
- $('lvlnote').innerHTML=LV[S.lvl].t;
- $('tip').innerHTML=A.tip?`<div class="tipbox">${A.tip}</div>`:'';
- $('days').innerHTML=planDays().map((d,i)=>{const mins=Math.round(d.it.reduce((a,id)=>{const e=src(id)[id];return a+dose(id).st*((e.t||40)+e.rest)},0)/60)+10;
-  return `<div class="card day ${d.c}"><h3>${d.n} · ${d.t}</h3><span class="dose">${d.it.length} ejercicios · unos ${mins} min</span><ul>${d.it.map(id=>`<li>${src(id)[id].n}</li>`).join('')}</ul><button class="btn${d.c==='b'?' or':''}" data-run="${i}">Empezar entreno guiado</button></div>`}).join('')+
-  `<p class="dose" style="margin:0">Pretemporada: los 3 días. En temporada: Día 1 y Día 2, y nunca piernas fuertes el día antes del partido.</p>`;
- document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
- $('list').innerHTML=(tab==='tec'?'<p class="dose" style="margin:0 0 4px">En el pabellón, con balón y, si puedes, con compañeros y portero.</p>':'')+({gym:GL,sp:SL,tec:TL}[tab])().map(card).join('');
-}
-function wlist(arr){return `<div class="card wl">${arr.map(w=>`<div class="wi"><div class="s">${w[1]>=60?Math.round(w[1]/60*10)/10+"'":w[1]+'"'}</div><div><b>${w[0]}</b><span>${w[2]}</span></div></div>`).join('')}</div>`}
-const warmList=()=>[...WARM,...(S.pos==='portero'?WARM_P:WARM_T)];
-const coolList=()=>[...COOL,...(S.pos==='portero'?[]:COOL_T)];
-function rCalentar(){
- document.querySelectorAll('[data-ct]').forEach(b=>b.classList.toggle('on',b.dataset.ct===ctab));
- const tot=a=>Math.round(a.reduce((s,w)=>s+w[1],0)/60);
- if(ctab==='antes'){const a=warmList();$('cview').innerHTML=`<div class="rt"><div><h3>Calentamiento</h3><span class="dose">${a.length} ejercicios · ${tot(a)} min · adaptado a ${P().n.toLowerCase()}</span></div><button class="btn or" data-warm="antes">Empezar guiado</button></div>${wlist(a)}`}
- else if(ctab==='despues'){const a=coolList();$('cview').innerHTML=`<div class="rt"><div><h3>Estiramientos</h3><span class="dose">${a.length} ejercicios · ${tot(a)} min · después de entrenar</span></div><button class="btn" data-warm="despues">Empezar guiado</button></div>${wlist(a)}<p class="dose">Estira suave, sin rebotes y sin dolor. Respira lento.</p>`}
- else $('cview').innerHTML=`<h3 class="sub" style="margin-top:0">Zonas a proteger de ${P().n.toLowerCase()}</h3><div class="risk">${PREV[S.pos].map(r=>`<div class="card"><h4>${r[0]}</h4><p>${r[1]}</p><b>Qué hacer:</b> ${r[2]}</div>`).join('')}</div><p class="dose" style="margin-top:14px">Si un dolor no se va en unos días, o duele al apoyar o al lanzar, para y consulta con un fisioterapeuta o médico.</p>`;
-}
-function chart(svg,pts,low){
- const draw=()=>{const W=svg.clientWidth||320,H=180,p=28;if(pts.length<2){svg.innerHTML=`<text x="${W/2}" y="90" text-anchor="middle" fill="currentColor" opacity=".6" font-size="14">Apunta al menos 2 registros para ver la gráfica</text>`;return}
-  const v=pts.map(x=>x.v),mn=Math.min(...v),mx=Math.max(...v),rg=(mx-mn)||1;
-  const X=i=>p+i*(W-2*p)/(pts.length-1),Y=x=>H-p-(x-mn)/rg*(H-2*p);
-  const d=pts.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(x.v).toFixed(1)).join('');
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  svg.innerHTML=`<line x1="${p}" x2="${W-p}" y1="${H-p}" y2="${H-p}" stroke="currentColor" opacity=".15"/><path d="${d}" fill="none" stroke="#ff8a3d" stroke-width="3" stroke-linejoin="round"/>`+
-   pts.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.v)}" r="4.5" fill="#1f4fd8"/>`).join('')+
-   `<text x="${X(0)}" y="${Y(pts[0].v)-10}" font-size="12" fill="currentColor" text-anchor="start">${pts[0].v}</text><text x="${X(pts.length-1)}" y="${Y(pts[pts.length-1].v)-10}" font-size="13" font-weight="700" fill="currentColor" text-anchor="end">${pts[pts.length-1].v}</text>`};
- const ro=new ResizeObserver(draw);ro.observe(svg);draw();
-}
-function rProgreso(){
- const now=new Date(),mo=S.days.filter(d=>d.slice(0,7)===TODAY.slice(0,7)).length;
- $('stats').innerHTML=`<div class="card stat or"><b>${streak()}</b><span>semanas de racha</span></div><div class="card stat"><b>${weekCount(monday(now))}/${LV[S.lvl].g}</b><span>esta semana</span></div><div class="card stat"><b>${mo}</b><span>días este mes</span></div>`;
- if(!$('tSel').options.length)$('tSel').innerHTML=TESTS.map(t=>`<option value="${t.id}">${t.n} (${t.u})</option>`).join('');
- const t=TESTS.find(x=>x.id===$('tSel').value)||TESTS[0],M=S.marks[t.id]||[];
- $('tHow').textContent=t.how+(t.low?' Menos es mejor.':' Más es mejor.');
- const best=M.length?(t.low?Math.min(...M.map(x=>x.v)):Math.max(...M.map(x=>x.v))):null;
- const ch=M.length>1?Math.round((M[M.length-1].v-M[0].v)*100)/100:null;
- $('tOut').innerHTML=M.length?`<div class="big"><div>Mejor marca<b>${best} ${t.u}</b></div><div>Último<b>${M[M.length-1].v} ${t.u}</b></div>${ch!==null?`<div>Desde el principio<b style="color:${(t.low?ch<0:ch>0)?'var(--ok)':ch===0?'inherit':'var(--bad)'}">${ch>0?'+':''}${String(ch).replace('.',',')} ${t.u}</b></div>`:''}</div><svg class="chart" id="tC"></svg>`:'<p class="empty">Todavía no has apuntado ninguna marca en esta prueba.</p>';
- if(M.length)chart($('tC'),M,t.low);
- const ids=[...new Set([...Object.keys(S.logs).filter(k=>EX[k]&&S.logs[k].length),...GL().filter(k=>!EX[k].t)])];
- const cur=$('lSel').value;
- $('lSel').innerHTML=ids.map(k=>`<option value="${k}">${EX[k].n}${S.logs[k]&&S.logs[k].length?' · '+S.logs[k].length+' series':''}</option>`).join('');
- if(ids.includes(cur))$('lSel').value=cur;else{const f=ids.find(k=>S.logs[k]&&S.logs[k].length);if(f)$('lSel').value=f}
- const Lg=S.logs[$('lSel').value]||[];
- if(!Lg.length){$('lOut').innerHTML='<p class="empty">Sin series apuntadas. Apúntalas en el entreno guiado o desde cada ejercicio en Entrenar.</p>';return}
- const by={};Lg.forEach(x=>{const v=x.kg||x.reps;if(!by[x.d]||v>by[x.d])by[x.d]=v});
- const pts=Object.keys(by).sort().map(d=>({d,v:by[d]})),kg=Lg.some(x=>x.kg);
- $('lOut').innerHTML=`<div class="big"><div>Mejor ${kg?'peso':'repeticiones'}<b>${Math.max(...pts.map(x=>x.v))}${kg?' kg':''}</b></div><div>Series apuntadas<b>${Lg.length}</b></div></div><svg class="chart" id="lC"></svg><ul class="hist">${Lg.slice(-5).reverse().map(x=>`<li><span>${x.d.slice(8)}/${x.d.slice(5,7)}</span><b>${x.kg?x.kg+' kg × ':''}${x.reps} reps</b></li>`).join('')}</ul>`;
- chart($('lC'),pts);
-}
-function render(){A=analyze();
- document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id==='p-'+view));
- document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
- ({inicio:rInicio,entrenar:rEntrenar,calentar:rCalentar,progreso:rProgreso})[view]();}
-function go(v){view=v;if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);render();scrollTo(0,0)}
-
-/* ---------- modo guiado ---------- */
-let R=null,ac=null;
-function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.18,.36].forEach((t,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=i===2?1175:880;g.gain.setValueAtTime(.25,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+.15);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.16)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
-function startDay(i){const d=planDays()[i],st=[];
- d.it.forEach((id,j)=>{const e=src(id)[id],D=dose(id);for(let s=1;s<=D.st;s++){st.push({k:'set',id,s,of:D.st,r:D.r,t:e.t});const last=j===d.it.length-1&&s===D.st;if(!last)st.push({k:'rest',sec:e.rest,nx:s<D.st?e.n+' · serie '+(s+1):src(d.it[j+1])[d.it[j+1]].n})}});
- openRun(d.n+' · '+d.t,st,true);}
-function startWarm(w){const a=w==='antes'?warmList():coolList();openRun(w==='antes'?'Calentamiento':'Estiramientos',a.map((x,i)=>({k:'timed',n:x[0],d:x[2],sec:x[1],i:i+1,of:a.length})),false);}
-function openRun(title,steps,isTrain){R={title,steps,i:-1,end:0,paused:0,isTrain,sets:0,kg:0,t0:Date.now(),quit:0};steps.push({k:'end'});$('run').classList.add('on');document.body.style.overflow='hidden';next()}
-function next(){R.i++;R.quit=0;const s=R.steps[R.i];R.end=0;
- if(s.k==='rest'||s.k==='timed')R.end=Date.now()+s.sec*1000,R.dur=s.sec;
- rRun();}
-function ring(left,dur){const f=Math.max(0,left/dur),C=2*Math.PI*90;return `<svg class="ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="12"/><circle id="rg" cx="100" cy="100" r="90" fill="none" stroke="#ffd23f" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-f)}" transform="rotate(-90 100 100)"/><text id="rt" x="100" y="100">${Math.ceil(left)}</text></svg>`}
-function rRun(){const s=R.steps[R.i],tot=R.steps.length-1;
- $('rC').textContent=R.title;$('rP').style.width=Math.round(R.i/tot*100)+'%';
- $('rX').textContent=R.quit?'¿Salir? Toca otra vez':'Salir';
- if(s.k==='set'){const e=src(s.id)[s.id],L=(S.logs[s.id]||[]).slice(-1)[0],log=!!EX[s.id]&&!e.t;
-  $('rM').innerHTML=`<div class="k">Serie ${s.s} de ${s.of}</div><h2>${e.n}</h2><div class="reps">${s.r}</div><p class="d">${e.s[0]} ${e.s[1]||''}</p>`+
-  (log?`<div class="rin"><label>Peso (kg)<input id="rk" type="number" inputmode="decimal" step="0.5" min="0" value="${L&&L.kg?L.kg:''}" placeholder="—"></label><label>Repeticiones<input id="rr" type="number" inputmode="numeric" min="1" value="${parseInt(s.r)||''}"></label></div>`:'')+
-  (s.t?(R.end?`${ring((R.end-Date.now())/1000,s.t)}<div class="rrow"><button class="btn g" data-r="skip">Terminar ya</button></div>`:`<div class="rrow"><button class="btn or" data-r="go">Empezar ${s.t} s</button></div>`):`<div class="rrow"><button class="btn or" data-r="done">Serie hecha ✓</button></div>`);}
- else if(s.k==='rest'){$('rM').innerHTML=`<div class="k">Descanso</div>${ring((R.end-Date.now())/1000,R.dur)}<p class="d">Siguiente: <b>${s.nx}</b></p><div class="rrow"><button class="btn g" data-r="minus">−15 s</button><button class="btn g" data-r="plus">+15 s</button><button class="btn or" data-r="skip">Saltar</button></div>`}
- else if(s.k==='timed'){$('rM').innerHTML=`<div class="k">${s.i} de ${s.of}</div><h2>${s.n}</h2>${ring((R.end-Date.now())/1000,R.dur)}<p class="d">${s.d}</p><div class="rrow"><button class="btn g" data-r="plus">+15 s</button><button class="btn or" data-r="skip">Siguiente</button></div>`}
- else{const min=Math.max(1,Math.round((Date.now()-R.t0)/60000));if(R.isTrain)trained(TODAY);
-  $('rM').innerHTML=`<div class="k">¡Hecho!</div><h2>${R.isTrain?'Entreno completado':R.title+' completado'}</h2><div class="reps">${min} min</div>${R.isTrain?`<p class="d">${R.sets} series${R.kg?' · '+Math.round(R.kg)+' kg levantados en total':''}. Racha: ${streak()} semanas.</p>`:''}<p class="d">${R.isTrain?'No olvides estirar: tienes los estiramientos en la pestaña Calentar.':'¡Bien hecho!'}</p><div class="rrow"><button class="btn or" data-r="close">Cerrar</button></div>`}
-}
-function closeRun(){R=null;$('run').classList.remove('on');document.body.style.overflow='';render()}
-$('run').addEventListener('click',e=>{if(!R)return;const b=e.target.closest('[data-r]');if(e.target.id==='rX'){if(R.quit)closeRun();else{R.quit=1;rRun()}return}
- if(!b)return;const a=b.dataset.r,s=R.steps[R.i];try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}
- if(a==='done'){if($('rr')){const kg=parseFloat($('rk').value)||0,reps=parseInt($('rr').value)||0;if(reps){(S.logs[s.id]=S.logs[s.id]||[]).push({d:TODAY,kg,reps});R.kg+=kg*reps;save()}}R.sets++;next()}
- else if(a==='go'){R.end=Date.now()+s.t*1000;R.dur=s.t;rRun()}
- else if(a==='skip'){if(s.k==='set')R.sets++;next()}
- else if(a==='plus'){R.end+=15000;R.dur+=15;rRun()}
- else if(a==='minus'){R.end=Math.max(Date.now()+1000,R.end-15000);rRun()}
- else if(a==='close')closeRun();
-});
-setInterval(()=>{if(!R||!R.end)return;const left=(R.end-Date.now())/1000;
- if(left<=0){beep();const s=R.steps[R.i];if(s.k==='set')R.sets++;next();return}
- const t=$('rt'),g=$('rg');if(t){t.textContent=Math.ceil(left);const C=2*Math.PI*90;g.setAttribute('stroke-dashoffset',C*(1-left/R.dur))}},250);
-
-/* ---------- eventos ---------- */
-document.addEventListener('click',e=>{
- if(e.target.closest('#run'))return;
- const t=e.target.closest('[data-p],[data-v],[data-go],[data-t],[data-ct],[data-c],[data-l],[data-run],[data-warm],[data-log],[data-sty]');if(!t)return;const d=t.dataset;
- if(d.p){S.pos=d.p;save();render();document.querySelector('.prof').scrollIntoView({behavior:'smooth'})}
- else if(d.v)go(d.v);else if(d.go)go(d.go);
- else if(d.t){tab=d.t;render()}else if(d.ct){ctab=d.ct;render()}
- else if(d.sty){S.sty={...(S.sty||{}),[S.pos]:d.sty};save();render()}
- else if(d.c){S.C=d.c;save();render()}else if(d.l){S.lvl=d.l;save();render()}
- else if(d.run)startDay(+d.run);else if(d.warm)startWarm(d.warm);
- else if(d.log){const id=d.log,kg=parseFloat($('k-'+id).value)||0,reps=parseInt($('r-'+id).value)||0;
-  if(!reps){$('l-'+id).textContent='Pon cuántas repeticiones hiciste.';return}
-  (S.logs[id]=S.logs[id]||[]).push({d:TODAY,kg,reps});trained(TODAY);save();$('k-'+id).value='';$('r-'+id).value='';
-  $('l-'+id).textContent=`Apuntado: ${kg?kg+' kg × ':''}${reps} reps. Lo verás en Progreso.`;
-  $('week')&&rEntrenarWeek()}
-});
-function rEntrenarWeek(){const m=monday(new Date());$('week').innerHTML=['L','M','X','J','V','S','D'].map((l,i)=>{const x=new Date(m);x.setDate(m.getDate()+i);const k=ymd(x);return `<div class="wd${S.days.includes(k)?' ok':''}${k===TODAY?' today':''}">${l}<i>${S.days.includes(k)?'✓':x.getDate()}</i></div>`}).join('');$('wk').textContent=`${weekCount(m)}/${LV[S.lvl].g} entrenos · racha ${streak()} sem.`}
-$('toks').addEventListener('keydown',e=>{const p=e.target.closest('[data-p]');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();p.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
-const bodyIn=()=>{S.H=+$('h').value;S.W=+$('w').value;S.sty={};save();render()};
-$('h').addEventListener('input',bodyIn);$('w').addEventListener('input',bodyIn);
-$('tSel').addEventListener('change',rProgreso);$('lSel').addEventListener('change',rProgreso);
-$('tAdd').addEventListener('click',()=>{const v=parseFloat($('tVal').value);if(!(v>0))return;const id=$('tSel').value;(S.marks[id]=S.marks[id]||[]).push({d:TODAY,v});$('tVal').value='';save();rProgreso()});
-$('rst').addEventListener('click',e=>{if(e.target.id==='rB')$('rst').innerHTML='<p style="margin:0 0 8px;font-weight:600">Se borrarán tus pesos, marcas y días entrenados. No se puede deshacer.</p><button class="danger" id="rY">Sí, borrar</button> <button class="btn ghost" id="rN">Cancelar</button>';
- else if(e.target.id==='rY'){S.days=[];S.logs={};S.marks={};S.done={};save();$('rst').innerHTML='<button class="danger" id="rB">Borrar todos mis registros</button>';rProgreso()}
- else if(e.target.id==='rN')$('rst').innerHTML='<button class="danger" id="rB">Borrar todos mis registros</button>'});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['inicio','entrenar','calentar','progreso'].includes(h)&&h!==view){view=h;render()}});
-
-const start=d=>{if(d&&d.S)S={...S,...d.S};if(d&&d.view)view=d.view;if(d&&d.tab)tab=d.tab;
- const h=location.hash.slice(1);if(['inicio','entrenar','calentar','progreso'].includes(h))view=h;
- else if(POS.some(p=>p.id===h))S.pos=h;
- render()};
-window.claude?.hot?.snapshot?.(()=>({S,view,tab}));
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-}
-</script>
+<script src="d1.js?v=3"></script>
+<script src="d2.js?v=3"></script>
+<script src="e0.js?v=3"></script>
+<script src="e1.js?v=3"></script>
+<script src="e2.js?v=3"></script>
+<script src="e3.js?v=3"></script>
+<script src="e4.js?v=3"></script>
+<script src="app.js?v=3"></script>
 <script>
 {
 const st=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
